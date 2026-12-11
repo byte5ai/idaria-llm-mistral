@@ -4,13 +4,13 @@
 
 ### Betreibe deine idaria-Agenten auf Mistral, gehostet in der EU.
 
-Ein signiertes idaria-Plugin, das Mistral als Provider auf der Admin-Providers-Seite verfügbar macht. Mistral wird in der EU (Frankreich) gehostet, es gibt also keinen Drittlandtransfer der Prompt-Daten. Deklarativ: kein Laufzeit-Code, der Modellkatalog steckt im Manifest.
+Ein signiertes idaria-Plugin, das Mistral als Provider auf der Admin-Providers-Seite verfügbar macht. Mistral wird in der EU (Frankreich) gehostet, es gibt also keinen Drittlandtransfer der Prompt-Daten. Deklarativ: kein Laufzeit-Code, die Modellliste steckt im Manifest.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-black.svg)](LICENSE)
 [![Built for idaria](https://img.shields.io/badge/built%20for-idaria-2496ED.svg)](https://github.com/byte5ai/idaria)
 [![TypeScript](https://img.shields.io/badge/built%20with-TypeScript-3178C6.svg?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 
-[**Haupt-Repo**](https://github.com/byte5ai/idaria) · [**Website**](https://idaria.ai) · [**Plugin-Hub**](https://hub.idaria.ai) · [**Modelle**](#modelle) · [**Installation**](#installation)
+[**Haupt-Repo**](https://github.com/byte5ai/idaria) · [**Website**](https://idaria.ai) · [**idaria Hub**](https://hub.idaria.ai) · [**Modelle**](#modelle) · [**Installation**](#installation)
 
 🇬🇧 This guide is also available [in English](./README.md).
 
@@ -18,7 +18,7 @@ Ein signiertes idaria-Plugin, das Mistral als Provider auf der Admin-Providers-S
 
 ---
 
-idaria ist ein selbst-hostbares agentisches OS: stelle Multi-Agent-Teams aus signierten Plugins zusammen, betreibe sie auf der eigenen Maschine und erhalte für jede Aktion eine nachvollziehbare Spur. Dieses Plugin macht Mistral zu einem der LLM-Provider, auf denen diese Agenten laufen. Mistral wird in der EU (Frankreich) gehostet, die Prompt-Daten bleiben also in der EU, ohne Drittlandtransfer. Haupt-Repo: [byte5ai/idaria](https://github.com/byte5ai/idaria).
+idaria ist ein selbst-hostbares agentisches OS: stelle Multi-Agent-Teams aus signierten Plugins zusammen, betreibe sie auf der eigenen Maschine und erhalte für jede Aktion eine nachvollziehbare Spur. Dieses Plugin macht Mistral zu einem der Modell-Provider, auf denen diese Agenten laufen. Mistral wird in der EU (Frankreich) gehostet, die Prompt-Daten bleiben also in der EU, ohne Drittlandtransfer. Haupt-Repo: [byte5ai/idaria](https://github.com/byte5ai/idaria).
 
 ## Modelle
 
@@ -36,9 +36,9 @@ Ein Modell-Plugin (Kind `model`); nur das Modell-Gateway des Kernels ruft es auf
 
 ## Installation
 
-1. Installiere über den [Plugin-Hub](https://hub.idaria.ai) in der idaria-Admin-UI (Store, Upload), oder lade das gebaute ZIP direkt hoch.
+1. Installiere über den [idaria Hub](https://hub.idaria.ai) in der idaria-Admin-UI (Store, Upload), oder lade das gebaute ZIP direkt hoch.
 2. Trage auf der Admin-Providers-Seite deinen Mistral-API-Key ein. idaria legt ihn verschlüsselt im Vault unter `provider:mistral/api_key` ab.
-3. Weise Mistral und ein Modell einem Agenten zu: dem Orchestrator, einem Sub-Agenten oder dem Verifier.
+3. Weise Mistral und ein Modell einem Agenten, einem seiner Helfer oder der Faktenprüfung zu.
 
 ## Konfiguration
 
@@ -46,14 +46,14 @@ Ein Modell-Plugin (Kind `model`); nur das Modell-Gateway des Kernels ruft es auf
 | --- | :---: | --- | --- |
 | `mistral_base_url` | nein | `https://api.mistral.ai/v1` | Auf ein Mistral-kompatibles Gateway zeigen, falls du darüber routest. |
 
-Der Key wird zentral auf der Providers-Seite gesetzt, nicht pro Plugin, damit der Orchestrator ihn aus dem geteilten Vault-Scope liest.
+Der Key wird zentral auf der Providers-Seite gesetzt, nicht pro Plugin, damit die Agentenlaufzeit ihn aus dem geteilten Vault-Scope liest.
 
 ## Aus dem Quellcode bauen
 
 ```bash
 npm ci
 npm run build   # tsc, schreibt dist/
-npm test        # prüft manifest.yaml gegen die Core-Invarianten
+npm test        # prüft manifest.yaml gegen die Kernel-Invarianten
 ```
 
 `npm ci` ist das ganze Setup: Die Typen kommen aus `@idaria/plugin-api` von npm, exakt gepinnt in `devDependencies`. Diese Version ist zugleich die Untergrenze von `compat.core` in `manifest.yaml`; `npm run package` bricht bei Abweichung ab, beide also zusammen anheben. `@idaria/plugin-api` und `@idaria/llm-provider` stellt der idaria-Host zur Laufzeit bereit (optionale Peer-Dependencies).

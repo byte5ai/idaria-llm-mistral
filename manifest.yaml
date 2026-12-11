@@ -2,13 +2,13 @@ schema_version: "1"
 
 identity:
   id: "@idaria/plugin-llm-mistral"
-  name: "Mistral LLM Provider"
+  name: "Mistral Model Provider"
   version: "0.4.0"
   # Model plugin (kind `model`): only the kernel's model gateway calls it. The provider
   # is contributed declaratively via the `llm_provider` block below.
   kind: "model"
   domain: "llm.provider.mistral"
-  description: "Macht Mistral (Flagship Mistral Large 3) als admin-wählbaren, OpenAI-kompatiblen LLM-Provider in idaria verfügbar. Deklarativer Provider — wird aus diesem Manifest registriert, ohne Laufzeit-Provider-Code. EU-gehostet (Frankreich)."
+  description: "Macht Mistral (Flagship Mistral Large 3) als vom Administrator wählbaren, OpenAI-kompatiblen Modell-Provider in idaria verfügbar. Deklarativer Provider — wird aus diesem Manifest registriert, ohne Laufzeit-Provider-Code. EU-gehostet (Frankreich)."
   authors:
     - name: "byte5 GmbH"
       email: "info@idaria.ai"
@@ -27,12 +27,12 @@ compat:
 lifecycle:
   entry: "dist/plugin.js"
 
-# Declarative LLM-provider contribution. The kernel reads this block at
+# Declarative model-provider contribution. The kernel reads this block at
 # manifest-load (before any plugin activates) and registers Mistral into the
 # LlmProviderCatalog + the dynamic model overlay. The API key is set centrally
 # on the admin Providers page (vault key `provider:mistral/api_key`), exactly
 # like the built-in OpenAI provider — NOT via per-plugin setup secrets, because
-# the orchestrator reads the key from its own (shared) vault scope.
+# the agent runtime reads the key from its own (shared) vault scope.
 #
 # No `quirks` block: Mistral uses the legacy `max_tokens` field, which is
 # exactly what the openai-compatible adapter emits by default for a non-openai
@@ -102,9 +102,9 @@ setup:
 playbook:
   when_to_use: |
     Installiere diesen Provider, um Mistral-Modelle (Large 3 / Medium 3.5 /
-    Small 4) als Orchestrator-/Sub-Agent-/Verifier-LLM auszuwählen. Nach der
+    Small 4) als Modell für Agenten, Helfer oder die Faktenprüfung auszuwählen. Nach der
     Installation den API-Key auf der Admin-Providers-Seite hinterlegen und
-    Mistral dem gewünschten Plugin (z.B. Orchestrator) zuweisen. EU-gehostet
+    Mistral dem gewünschten Plugin (z.B. der Agentenlaufzeit) zuweisen. EU-gehostet
     (Frankreich) — relevant für Datenschutz-/Compliance-Anforderungen.
 
 permissions:
@@ -117,7 +117,7 @@ permissions:
   network:
     outbound:
       - "api.mistral.ai"
-      # Operator-configured base URL (proxy/gateway/remote); the kernel allows its host.
+      # Administrator-configured base URL (proxy/gateway/remote); the kernel allows its host.
       - "$config.mistral_base_url"
   filesystem:
     scratch: false

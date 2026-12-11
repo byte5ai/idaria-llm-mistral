@@ -5,11 +5,11 @@
  * code: the kernel reads the `llm_provider` block from this plugin's
  * `manifest.yaml` at manifest-load time and registers Mistral (id, baseURL,
  * models) into the kernel-owned `LlmProviderCatalog` BEFORE any plugin
- * activates. That ordering is what lets the orchestrator resolve a Mistral
+ * activates. That ordering is what lets the agent runtime resolve a Mistral
  * provider at its own activation regardless of plugin load order.
  *
  * `activate()` therefore only performs an optional sanity log — the provider is
- * already live by the time we get here. The operator supplies the API key via
+ * already live by the time we get here. The administrator supplies the API key via
  * the admin Providers page (vault key `provider:mistral/api_key`).
  */
 import type { PluginContext } from '@idaria/plugin-api';
