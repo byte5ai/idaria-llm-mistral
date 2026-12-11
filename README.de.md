@@ -4,7 +4,7 @@
 
 ### Betreibe deine idaria-Agenten auf Mistral, gehostet in der EU.
 
-Ein signiertes idaria-Plugin, das Mistral als Provider auf der Admin-Providers-Seite verfügbar macht. Mistral wird in der EU (Frankreich) gehostet, es gibt also keinen Drittlandtransfer der Prompt-Daten. Deklarativ: kein Laufzeit-Code, die Modellliste steckt im Manifest.
+Ein signiertes idaria-Plugin, das Mistral als Provider auf der Providers-Seite in idaria Admin verfügbar macht. Mistral wird in der EU (Frankreich) gehostet, es gibt also keinen Drittlandtransfer der Prompt-Daten. Deklarativ: kein Laufzeit-Code, die Modellliste steckt im Manifest.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-black.svg)](LICENSE)
 [![Built for idaria](https://img.shields.io/badge/built%20for-idaria-2496ED.svg)](https://github.com/byte5ai/idaria)
@@ -32,12 +32,12 @@ Agenten fragen eine Klasse an (`fast`, `balanced`, `frontier`). idaria bildet di
 
 ## So funktioniert es in idaria
 
-Ein Modell-Plugin (Kind `model`); nur das Modell-Gateway des Kernels ruft es auf. Es ist ein deklaratives Provider-Plugin, es bringt also keinen Laufzeit-Code mit. Der idaria-Kernel liest beim Laden den `llm_provider`-Block aus `manifest.yaml` (id, Base-URL, Modelle), bevor ein Agent aktiviert wird, und registriert ihn im Provider-Katalog. Mistral spricht das OpenAI-kompatible Wire-Format, also fährt idaria es über den eingebauten OpenAI-kompatiblen Adapter. Das Manifest markiert den Provider als EU-gehostet, also zeigt die Admin-Providers-Seite den passenden Datenschutz-Hinweis.
+Ein Modell-Plugin (Kind `model`); nur das Modell-Gateway des Kernels ruft es auf. Es ist ein deklaratives Provider-Plugin, es bringt also keinen Laufzeit-Code mit. Der idaria-Kernel liest beim Laden den `llm_provider`-Block aus `manifest.yaml` (id, Base-URL, Modelle), bevor ein Agent aktiviert wird, und registriert ihn im Provider-Katalog. Mistral spricht das OpenAI-kompatible Wire-Format, also fährt idaria es über den eingebauten OpenAI-kompatiblen Adapter. Das Manifest markiert den Provider als EU-gehostet, also zeigt die Providers-Seite in idaria Admin den passenden Datenschutz-Hinweis.
 
 ## Installation
 
-1. Installiere über den [idaria Hub](https://hub.idaria.ai) in der idaria-Admin-UI (Store, Upload), oder lade das gebaute ZIP direkt hoch.
-2. Trage auf der Admin-Providers-Seite deinen Mistral-API-Key ein. idaria legt ihn verschlüsselt im Vault unter `provider:mistral/api_key` ab.
+1. Installiere über den [idaria Hub](https://hub.idaria.ai) in idaria Admin (Store, Upload), oder lade das gebaute ZIP direkt hoch.
+2. Trage auf der Providers-Seite in idaria Admin deinen Mistral-API-Key ein. idaria legt ihn verschlüsselt im Vault unter `provider:mistral/api_key` ab.
 3. Weise Mistral und ein Modell einem Agenten, einem seiner Helfer oder der Faktenprüfung zu.
 
 ## Konfiguration
