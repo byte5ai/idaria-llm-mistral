@@ -21,7 +21,7 @@ identity:
 compat:
   # Lower bound = exact @idaria/plugin-api devDependency (ADR 0405 §8); 2.0.0 is
   # the kernel with the code names of the glossary (byte5ai/idaria#2978).
-  # (Earlier lower bounds: 1.78.0, 1.120.0.)
+  # (Earlier released lower bound: 1.78.0.)
   core: ">=2.0.0 <3.0"
   node: ">=20"
 
@@ -105,7 +105,7 @@ playbook:
     Installiere diesen Provider, um Mistral-Modelle (Large 3 / Medium 3.5 /
     Small 4) als Modell für Agenten, Helfer oder die Faktenprüfung auszuwählen. Nach der
     Installation den API-Key auf der Providers-Seite in idaria Admin hinterlegen und
-    Mistral dem gewünschten Plugin (z.B. der Agentenlaufzeit) zuweisen. EU-gehostet
+    Mistral dem gewünschten Agenten, Helfer oder der Faktenprüfung zuweisen. EU-gehostet
     (Frankreich) — relevant für Datenschutz-/Compliance-Anforderungen.
 
 permissions:
